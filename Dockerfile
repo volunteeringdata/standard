@@ -16,4 +16,4 @@ RUN npm install -g pagefind
 
 EXPOSE 4000
 
-CMD ["jekyll", "serve", "--host", "0.0.0.0", "--watch", "--incremental"]
+CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--watch", "--incremental"]

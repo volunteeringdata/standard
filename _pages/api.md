@@ -31,7 +31,7 @@ SPARQL endpoint: `https://sparql.volunteeringdata.io/sparql`
 
 ## MCP server
 
-[Try the MCP demo to find activities by keyword or location](/mcp).
+[Try the MCP demo to find activities by keyword, location or Scottish local authority](/mcp).
 
 The API is also available as a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, so that AI assistants and agents can query volunteering data directly. Each API endpoint is exposed as a read-only MCP tool with the same name.
 

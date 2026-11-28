@@ -2,7 +2,7 @@
 permalink: /mcp
 layout: default
 title: MCP Demo
-description: Find volunteering activities by keyword or location, using tools from the Volunteering Data MCP server directly in the browser.
+description: Find volunteering activities by keyword, location or Scottish local authority, using tools from the Volunteering Data MCP server directly in the browser.
 breadcrumbs:
   - title: "Volunteering Data API"
     url: /api
@@ -21,7 +21,7 @@ breadcrumbs:
   .mcp-demo .fields { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
   .mcp-demo label { display: flex; flex-direction: column; font-size: .9rem; font-weight: bold; gap: .25rem; }
   .mcp-demo label.grow { flex: 1 1 16rem; }
-  .mcp-demo input {
+  .mcp-demo input, .mcp-demo select {
     border: 1px solid var(--demo-border);
     border-radius: 4px;
     font: inherit;
@@ -43,7 +43,7 @@ breadcrumbs:
   .mcp-demo button.secondary { background: transparent; color: var(--main-text-color); border-color: var(--demo-border); font-weight: normal; }
   .mcp-demo button:disabled { cursor: progress; opacity: .6; }
   .mcp-demo .hint { color: var(--demo-muted); font-size: .9rem; margin: .5rem 0 0; }
-  .mcp-demo #map { border: 1px solid var(--demo-border); border-radius: 4px; height: 22rem; margin-top: 1rem; }
+  .mcp-demo #map { border: 1px solid var(--demo-border); border-radius: 4px; height: 22rem; margin: 1.5rem 0; max-width: var(--article-text-max-width); }
   .mcp-demo .status { font-weight: bold; }
   .mcp-demo .status.error { color: rgb(170, 30, 30); }
   .mcp-demo .results { list-style: none; margin: 0; max-width: var(--article-text-max-width); padding: 0; }
@@ -57,7 +57,7 @@ breadcrumbs:
 </style>
 
 <div class="mcp-demo">
-  <p>This page calls two tools of the <a href="/api#mcp-server">Volunteering Data MCP server</a> straight from your browser: <code>activity_search</code> and <code>activity_by_location</code>. Each search sends one JSON-RPC <code>tools/call</code> request to <code>https://api.volunteeringdata.io/mcp</code>; open "MCP exchange" below the results to see it.</p>
+  <p>This page calls four tools of the <a href="/api#mcp-server">Volunteering Data MCP server</a> straight from your browser: <code>activity_search</code>, <code>activity_by_id</code>, <code>activity_by_location</code> and <code>activity_by_la</code>. Each search sends one JSON-RPC <code>tools/call</code> request to <code>https://api.volunteeringdata.io/mcp</code>; open "MCP exchange" below the results to see it.</p>
 
   <form id="search-form">
     <h2>Search by keyword</h2>
@@ -67,7 +67,51 @@ breadcrumbs:
       </label>
       <button type="submit">Search</button>
     </div>
-    <p class="hint">Uses <code>activity_search</code>. Lucene syntax works, e.g. <code>garden*</code> or <code>dog AND walking</code>.</p>
+    <p class="hint">Uses <code>activity_search</code>. Lucene syntax works, e.g. <code>garden*</code> or <code>dog AND walking</code>. Search results carry no location, so the top 50 are then looked up one by one with <code>activity_by_id</code> and placed on the map below.</p>
+  </form>
+
+  <form id="la-form">
+    <h2>Search in a Scottish local authority</h2>
+    <div class="fields">
+      <label class="grow">Local authority
+        <select name="la" required>
+          <option value="Aberdeen">Aberdeen City</option>
+          <option value="Aberdeenshire">Aberdeenshire</option>
+          <option value="Angus">Angus</option>
+          <option value="ArgyllAndBute">Argyll and Bute</option>
+          <option value="Edinburgh">City of Edinburgh</option>
+          <option value="Clackmannanshire">Clackmannanshire</option>
+          <option value="DumfriesAndGalloway">Dumfries and Galloway</option>
+          <option value="Dundee">Dundee City</option>
+          <option value="EastAyrshire">East Ayrshire</option>
+          <option value="EastDunbartonshire">East Dunbartonshire</option>
+          <option value="EastLothian">East Lothian</option>
+          <option value="EastRenfrewshire">East Renfrewshire</option>
+          <option value="Falkirk">Falkirk</option>
+          <option value="Fife">Fife</option>
+          <option value="Glasgow">Glasgow City</option>
+          <option value="Highland">Highland</option>
+          <option value="Inverclyde">Inverclyde</option>
+          <option value="Midlothian" selected>Midlothian</option>
+          <option value="Moray">Moray</option>
+          <option value="NahEileananSiar">Na h-Eileanan Siar</option>
+          <option value="NorthAyrshire">North Ayrshire</option>
+          <option value="NorthLanarkshire">North Lanarkshire</option>
+          <option value="Orkney">Orkney Islands</option>
+          <option value="PerthAndKinross">Perth and Kinross</option>
+          <option value="Renfrewshire">Renfrewshire</option>
+          <option value="ScottishBorders">Scottish Borders</option>
+          <option value="Shetland">Shetland Islands</option>
+          <option value="SouthAyrshire">South Ayrshire</option>
+          <option value="SouthLanarkshire">South Lanarkshire</option>
+          <option value="Stirling">Stirling</option>
+          <option value="WestDunbartonshire">West Dunbartonshire</option>
+          <option value="WestLothian">West Lothian</option>
+        </select>
+      </label>
+      <button type="submit">Search</button>
+    </div>
+    <p class="hint">Uses <code>activity_by_la</code>, which returns activities with a session inside the council area's boundary. Larger councils such as Glasgow City can take several seconds. Results are plotted on the map below.</p>
   </form>
 
   <form id="location-form">
@@ -85,9 +129,10 @@ breadcrumbs:
       <button type="submit">Search</button>
       <button type="button" class="secondary" id="locate">Use my location</button>
     </div>
-    <p class="hint">Uses <code>activity_by_location</code>. Click the map to choose a point. The distance is limited to 5&nbsp;km to keep responses small.</p>
-    <div id="map" role="application" aria-label="Map for choosing the search location"></div>
+    <p class="hint">Uses <code>activity_by_location</code>. Click the map below to choose a point. The distance is limited to 5&nbsp;km to keep responses small.</p>
   </form>
+
+  <div id="map" role="application" aria-label="Map of search results. Click to choose the point for the location search."></div>
 
   <section aria-live="polite">
     <p class="status" id="status"></p>
@@ -107,6 +152,7 @@ breadcrumbs:
 <script>
 (function () {
   var MCP_ENDPOINT = "https://api.volunteeringdata.io/mcp";
+  var MAP_LIMIT = 50; // keyword results looked up with activity_by_id and placed on the map
   var NS = "https://ns.volunteeringdata.io/";
   var RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 
@@ -117,10 +163,13 @@ breadcrumbs:
 
   /* MCP client: one stateless JSON-RPC request per tool call */
 
-  async function callTool(name, args) {
+  // Quiet calls (the activity_by_id lookups behind the keyword search) leave the "MCP exchange" panel alone.
+  async function callTool(name, args, quiet) {
     var request = { jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: name, arguments: args } };
-    document.getElementById("exchange-request").textContent = JSON.stringify(request, null, 2);
-    document.getElementById("exchange-response").textContent = "";
+    if (!quiet) {
+      document.getElementById("exchange-request").textContent = JSON.stringify(request, null, 2);
+      document.getElementById("exchange-response").textContent = "";
+    }
 
     var response = await fetch(MCP_ENDPOINT, {
       method: "POST",
@@ -139,9 +188,11 @@ breadcrumbs:
     var text = (message.result.content || [])
       .filter(function (c) { return c.type === "text"; })
       .map(function (c) { return c.text; }).join("\n");
-    document.getElementById("exchange-response").textContent =
-      text.length > 3000 ? text.slice(0, 3000) + "\n…" : text;
-    exchangeEl.hidden = false;
+    if (!quiet) {
+      document.getElementById("exchange-response").textContent =
+        text.length > 3000 ? text.slice(0, 3000) + "\n…" : text;
+      exchangeEl.hidden = false;
+    }
     if (message.result.isError) throw new Error(text || "The tool reported an error.");
     return text;
   }
@@ -199,22 +250,65 @@ breadcrumbs:
   }
 
   async function runSearch(query) {
+    var run = startRun();
     setBusy(true, "Searching…");
-    resultsEl.replaceChildren();
-    clearMarkers();
+    map.removeLayer(searchCircle);
     try {
       var rows = parseSearchResults(await callTool("activity_search", { query: query }));
-      setBusy(false, rows.length + (rows.length === 1 ? " activity" : " activities") + " matching “" + query + "”.");
+      var summary = rows.length + (rows.length === 1 ? " activity" : " activities") + " matching “" + query + "”.";
+      setBusy(false, summary);
+      var metas = {};
       rows.forEach(function (row) {
+        var meta = el("p", { class: "meta" }, [row.search_score ? "Relevance " + Number(row.search_score).toFixed(2) : null]);
+        metas[row.activity_id] = meta;
         resultsEl.appendChild(el("li", {}, [
           el("h3", {}, [el("a", { href: row.activity_id }, [row.activity_title || row.activity_id])]),
           row.search_match ? el("p", {}, [highlighted(row.search_match)]) : null,
-          row.search_score ? el("p", { class: "meta" }, ["Relevance " + Number(row.search_score).toFixed(2)]) : null
+          meta
         ]));
       });
+      await mapSearchResults(rows.slice(0, MAP_LIMIT), metas, summary, run);
     } catch (error) {
-      showError(error);
+      if (run === currentRun) showError(error);
     }
+  }
+
+  // Look up the locations of search results with activity_by_id, a few requests at a time,
+  // adding markers as they arrive. A newer search makes the remaining lookups stop.
+  async function mapSearchResults(rows, metas, summary, run) {
+    var queue = rows.slice(), done = 0, mapped = 0;
+    var progress = function () {
+      if (run === currentRun) statusEl.textContent = summary + " Placing on the map: " + done + " of " + rows.length + "…";
+    };
+    progress();
+    async function worker() {
+      while (queue.length && run === currentRun) {
+        var row = queue.shift();
+        try {
+          var text = await callTool("activity_by_id", { id: row.activity_id }, true);
+          if (run !== currentRun) return;
+          var activity = activitiesFrom(parseGraph(text)).filter(function (a) { return a.id === row.activity_id; })[0];
+          if (activity && activity.places.length) {
+            activity.title = row.activity_title || activity.title; // same name as in the results list
+            addMarkers(activity);
+            mapped++;
+            var p = activity.places[0];
+            metas[row.activity_id].appendChild(document.createTextNode(
+              (metas[row.activity_id].textContent ? " · " : "") + (p.address || p.lat.toFixed(4) + ", " + p.lon.toFixed(4)) +
+              (activity.places.length > 1 ? " and " + (activity.places.length - 1) + " more" : "")));
+          }
+        } catch (error) {
+          // A failed lookup only leaves that activity off the map.
+        }
+        done++;
+        progress();
+      }
+    }
+    await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+    if (run !== currentRun) return;
+    statusEl.textContent = summary + " " + mapped + " of " + (rows.length === MAP_LIMIT ? "the top " : "") + rows.length +
+      " placed on the map.";
+    if (markers.getLayers().length) map.fitBounds(markers.getBounds(), { maxZoom: 14 });
   }
 
   /* activity_by_location: the result is Turtle, parsed into a subject index */
@@ -244,54 +338,97 @@ breadcrumbs:
     }).map(function (id) {
       var a = graph[id];
       var organisation = graph[first(a, "organisation")];
-      var places = all(a, "session").map(function (sid) { return graph[first(graph[sid], "location")]; })
-        .filter(function (loc) { return loc && first(loc, "latitude") && first(loc, "longitude"); });
-      var labels = function (prop) { return all(a, prop).map(function (x) { return first(graph[x], "label"); }).filter(Boolean); };
+      // A session can have several locations, e.g. a local authority and an address with coordinates.
+      var places = [];
+      all(a, "session").forEach(function (sid) {
+        all(graph[sid], "location").forEach(function (lid) { places.push(graph[lid]); });
+      });
+      places = places.filter(function (loc) { return loc && first(loc, "latitude") && first(loc, "longitude"); });
+      var roles = all(a, "role").map(function (r) { return graph[r]; }).filter(Boolean);
+      // Causes and requirements sit on the activity, its organisation or its roles depending on the tool.
+      var labels = function (nodes, prop) {
+        var found = [];
+        nodes.forEach(function (n) {
+          all(n, prop).forEach(function (x) {
+            var label = first(graph[x], "label");
+            if (label && found.indexOf(label) < 0) found.push(label);
+          });
+        });
+        return found;
+      };
+      var seen = {};
+      places = places.filter(function (loc) {
+        var key = first(loc, "latitude") + "," + first(loc, "longitude");
+        return seen[key] ? false : (seen[key] = true);
+      });
       return {
         id: id,
-        title: first(a, "title") || id,
+        title: first(a, "title") || first(a, "label") || id, // activity_by_id names it with :label
         description: first(a, "description") || "",
         distance: Number(first(a, "distanceFromSearchLocation")),
         organisation: first(organisation, "name"),
         organisationWebsite: first(organisation, "website"),
-        applyLink: first(a, "applyLink"),
-        causes: labels("cause"),
-        requirements: labels("requirement"),
+        applyLink: first(a, "applyLink") || roles.map(function (r) { return first(r, "applyLink"); }).filter(Boolean)[0],
+        causes: labels([a, organisation], "cause"),
+        requirements: labels([a].concat(roles), "requirement"),
         places: places.map(function (loc) {
           return { lat: Number(first(loc, "latitude")), lon: Number(first(loc, "longitude")), address: first(loc, "address") };
         })
       };
-    }).sort(function (x, y) { return x.distance - y.distance; });
+    });
+  }
+
+  function renderActivity(a, meta) {
+    var address = a.places.length ? a.places[0].address : null;
+    resultsEl.appendChild(el("li", {}, [
+      el("h3", {}, [el("a", { href: a.id }, [a.title])]),
+      el("p", { class: "meta" }, meta.concat([
+        a.organisation && meta.length ? " · " : null,
+        a.organisation ? (a.organisationWebsite ? el("a", { href: a.organisationWebsite }, [a.organisation]) : a.organisation) : null,
+        address ? " · " + address : null,
+        a.places.length > 1 ? " and " + (a.places.length - 1) + " more " + (a.places.length === 2 ? "place" : "places") : null
+      ])),
+      a.description ? el("p", {}, [truncate(a.description, 280)]) : null,
+      a.causes.length || a.requirements.length
+        ? el("p", { class: "meta" }, [a.causes.concat(a.requirements).join(" · ")]) : null,
+      a.applyLink ? el("p", {}, [el("a", { href: a.applyLink }, ["Apply"])]) : null
+    ]));
+    addMarkers(a);
+  }
+
+  function addMarkers(a) {
+    a.places.forEach(function (p) {
+      markers.addLayer(L.marker([p.lat, p.lon], { title: a.title })
+        .bindPopup(el("a", { href: a.id }, [a.title])));
+    });
   }
 
   async function runLocation(lat, lon, distance) {
+    startRun();
     setBusy(true, "Searching…");
-    resultsEl.replaceChildren();
-    clearMarkers();
     try {
-      var activities = activitiesFrom(parseGraph(await callTool("activity_by_location", { lat: lat, lon: lon, distance: distance })));
+      var activities = activitiesFrom(parseGraph(await callTool("activity_by_location", { lat: lat, lon: lon, distance: distance })))
+        .sort(function (x, y) { return x.distance - y.distance; });
       setBusy(false, activities.length + (activities.length === 1 ? " activity" : " activities") + " within " + distance + " m.");
-      activities.forEach(function (a) {
-        var address = a.places.length ? a.places[0].address : null;
-        resultsEl.appendChild(el("li", {}, [
-          el("h3", {}, [el("a", { href: a.id }, [a.title])]),
-          el("p", { class: "meta" }, [
-            Math.round(a.distance) + " m away",
-            a.organisation ? " · " : null,
-            a.organisation ? (a.organisationWebsite ? el("a", { href: a.organisationWebsite }, [a.organisation]) : a.organisation) : null,
-            address ? " · " + address : null
-          ]),
-          a.description ? el("p", {}, [truncate(a.description, 280)]) : null,
-          a.causes.length || a.requirements.length
-            ? el("p", { class: "meta" }, [a.causes.concat(a.requirements).join(" · ")]) : null,
-          a.applyLink ? el("p", {}, [el("a", { href: a.applyLink }, ["Apply"])]) : null
-        ]));
-        a.places.forEach(function (p) {
-          markers.addLayer(L.marker([p.lat, p.lon], { title: a.title })
-            .bindPopup(el("a", { href: a.id }, [a.title])));
-        });
-      });
+      activities.forEach(function (a) { renderActivity(a, [Math.round(a.distance) + " m away"]); });
       if (markers.getLayers().length) map.fitBounds(markers.getBounds().extend(searchCircle.getBounds()), { maxZoom: 16 });
+    } catch (error) {
+      showError(error);
+    }
+  }
+
+  /* activity_by_la: the result is Turtle with the same shape as activity_by_location, without distances */
+
+  async function runLocalAuthority(la, name) {
+    startRun();
+    setBusy(true, "Searching " + name + "…");
+    map.removeLayer(searchCircle);
+    try {
+      var activities = activitiesFrom(parseGraph(await callTool("activity_by_la", { la: la })))
+        .sort(function (x, y) { return x.title.localeCompare(y.title); });
+      setBusy(false, activities.length + (activities.length === 1 ? " activity" : " activities") + " in " + name + ".");
+      activities.forEach(function (a) { renderActivity(a, []); });
+      if (markers.getLayers().length) map.fitBounds(markers.getBounds(), { maxZoom: 14 });
     } catch (error) {
       showError(error);
     }
@@ -308,11 +445,17 @@ breadcrumbs:
   var markers = L.featureGroup().addTo(map);
   var searchCircle = L.circle([form.elements.lat.value, form.elements.lon.value], { radius: Number(form.elements.distance.value), weight: 1 }).addTo(map);
 
-  function clearMarkers() { markers.clearLayers(); }
+  // Each search clears the previous results; currentRun lets slower, older lookups notice they are stale.
+  var currentRun = 0;
+  function startRun() {
+    resultsEl.replaceChildren();
+    markers.clearLayers();
+    return ++currentRun;
+  }
 
   function syncCircle() {
     var lat = Number(form.elements.lat.value), lon = Number(form.elements.lon.value), r = Number(form.elements.distance.value);
-    if (isFinite(lat) && isFinite(lon) && r > 0) searchCircle.setLatLng([lat, lon]).setRadius(r);
+    if (isFinite(lat) && isFinite(lon) && r > 0) searchCircle.setLatLng([lat, lon]).setRadius(r).addTo(map);
   }
 
   map.on("click", function (e) {
@@ -343,6 +486,12 @@ breadcrumbs:
     e.preventDefault();
     syncCircle();
     runLocation(Number(form.elements.lat.value), Number(form.elements.lon.value), Number(form.elements.distance.value));
+  });
+
+  document.getElementById("la-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var select = e.target.elements.la;
+    runLocalAuthority(select.value, select.options[select.selectedIndex].text);
   });
 })();
 </script>
