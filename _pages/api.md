@@ -20,15 +20,6 @@ API base URL: `https://api.volunteeringdata.io`
 The API is described by an [OpenAPI description document](https://api.volunteeringdata.io/openapi.json).
 
 
-## SPARQL endpoint
-
-[Write and run SPARQL queries in the browser](/sparql).
-
-The data is also available as a knowledge graph that can be queried with [SPARQL](https://www.w3.org/TR/sparql11-query/).
-
-SPARQL endpoint: `https://sparql.volunteeringdata.io/sparql`
-
-
 ## MCP server
 
 [Try the MCP demo to find activities by keyword, location or Scottish local authority](/mcp).
@@ -44,3 +35,12 @@ claude mcp add --transport http volunteering https://api.volunteeringdata.io/mcp
 ```
 
 See [AI-Ready Data](/ai-readiness) for more on how the data is made available to AI tools.
+
+
+## SPARQL endpoint
+
+[Write and run SPARQL queries in the browser](/sparql).
+
+The data is also available as a knowledge graph that can be queried with [SPARQL](https://www.w3.org/TR/sparql11-query/).
+
+SPARQL endpoint: `https://sparql.volunteeringdata.io/sparql`
