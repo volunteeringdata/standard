@@ -7,6 +7,12 @@ description: How to access volunteering data through the Volunteering Data API a
 
 The Volunteering Data API gives access to volunteering opportunities, organisations and the data model through a RESTful API, a SPARQL endpoint and an MCP server.
 
+
+## Architecture
+
+![Four sources governed on GitHub, the data from Do IT, Team Kinetic and SCVO, the ontology, the API definitions and the standard, are built into three services: a read-only triple store, the Volunteering Data API, which queries the triple store, and the standards website, whose demos call the API. The triple store serves developers and analysts, the API serves platforms, apps and AI agents, and the website lets data publishers check their data against the standard.](/assets/img/volunteering-data-architecture.svg){: .data-model-diagram}
+
+
 ## RESTful API
 
 [Explore and try out the API in Swagger UI](/swagger).

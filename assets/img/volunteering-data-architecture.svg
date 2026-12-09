@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="29 17 942 644" width="942" height="644" role="img" aria-labelledby="title desc" font-family="'Helvetica Neue', Arial, sans-serif">
+  <title id="title">Volunteering data architecture</title>
+  <desc id="desc">Four sources governed on GitHub feed three services. The data, with opportunities and organisations from Do IT, Team Kinetic and SCVO, and the ontology are built into a read-only triple store. Named query definitions are built into the Volunteering Data API, which queries the triple store. The standards website documents the ontology, and its demos call the API. Data URLs are minted at ns.volunteeringdata.io and id.volunteeringdata.io, both redirecting to the Volunteering Data API. The triple store serves developers and analysts, the API serves platforms, apps and AI agents, and the website lets data publishers validate their data. A legend shows that the first row are repositories, the second containers and the third users.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4b69"/>
+    </marker>
+    <style>
+      .row { font-size: 13px; font-weight: bold; fill: #0f4b69; letter-spacing: 0.04em; }
+      .title { font-size: 15px; font-weight: bold; fill: #152336; }
+      .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #3056a9; }
+      .sub { font-size: 12px; font-style: italic; fill: #4a5568; }
+      .body { font-size: 13px; fill: #152336; }
+      .label { font-size: 11px; fill: #0f4b69; }
+      .source { fill: #f6f3f3; stroke: #b9b3b3; }
+      .service { fill: #e8f1f6; stroke: #0f4b69; }
+      .user { fill: #fcfaee; stroke: #e0cb52; }
+      .flow { fill: none; stroke: #0f4b69; stroke-width: 1.6; }
+    </style>
+  </defs>
+
+  <rect x="29" y="17" width="942" height="644" fill="#ffffff"/>
+
+  <!-- Row 1: sources -->
+  <text class="row" x="30" y="30">GOVERNED IN THE OPEN, ON GITHUB</text>
+
+  <path class="flow" d="M 867 70 V 52 H 377 V 66" marker-end="url(#arrow)"/>
+  <text class="label" x="622" y="46" text-anchor="middle">ontology, taxonomies, shapes and example data</text>
+
+  <rect class="source" x="30" y="70" width="205" height="130" rx="6"/>
+  <text class="title" x="44" y="96">Data</text>
+  <text class="mono" x="44" y="115">data</text>
+  <text class="body" x="44" y="140">Opportunities and</text>
+  <text class="body" x="44" y="157">organisations from Do IT,</text>
+  <text class="body" x="44" y="174">Team Kinetic and SCVO.</text>
+
+  <rect class="source" x="275" y="70" width="205" height="130" rx="6"/>
+  <text class="title" x="289" y="96">Ontology</text>
+  <text class="mono" x="289" y="115">ontology</text>
+  <text class="body" x="289" y="140">Versioned OWL ontology,</text>
+  <text class="body" x="289" y="157">SKOS taxonomies and</text>
+  <text class="body" x="289" y="174">tested SHACL shapes.</text>
+
+  <rect class="source" x="520" y="70" width="205" height="130" rx="6"/>
+  <text class="title" x="534" y="96">API definitions</text>
+  <text class="mono" x="534" y="115">query</text>
+  <text class="body" x="534" y="140">API config: SPARQL queries</text>
+  <text class="body" x="534" y="157">with parameters, names,</text>
+  <text class="body" x="534" y="174">description, JSON-LD</text>
+  <text class="body" x="534" y="190">frames...</text>
+
+  <rect class="source" x="765" y="70" width="205" height="130" rx="6"/>
+  <text class="title" x="779" y="96">Standard</text>
+  <text class="mono" x="779" y="115">standard</text>
+  <text class="body" x="779" y="140">Website source: ontology</text>
+  <text class="body" x="779" y="157">documentation, use cases,</text>
+  <text class="body" x="779" y="174">working group notes,</text>
+  <text class="body" x="779" y="190">blog and events...</text>
+
+  <!-- Builds -->
+  <path class="flow" d="M 132 200 V 266" marker-end="url(#arrow)"/>
+  <path class="flow" d="M 377 200 V 218 H 210 V 266" marker-end="url(#arrow)"/>
+  <path class="flow" d="M 622 200 V 266" marker-end="url(#arrow)"/>
+  <path class="flow" d="M 867 200 V 266" marker-end="url(#arrow)"/>
+  <text class="label" x="140" y="238">data</text>
+  <text class="label" x="218" y="238">ontology</text>
+  <text class="label" x="630" y="238">queries</text>
+  <text class="label" x="875" y="238">documentation</text>
+
+  <!-- Row 2: services -->
+  <text class="row" x="30" y="258">HOSTED ON</text>
+
+  <rect class="service" x="30" y="270" width="205" height="177" rx="6"/>
+  <text class="title" x="44" y="296">Read-only triple store</text>
+  <text class="mono" x="44" y="315" style="font-size: 10.5px">sparql.volunteeringdata.io</text>
+  <text class="sub" x="44" y="333">Triple Store Container</text>
+  <text class="body" x="44" y="358">Loads ontology and data,</text>
+  <text class="body" x="44" y="375">runs OWL reasoning,</text>
+  <text class="body" x="44" y="392">creates full-text search and</text>
+  <text class="body" x="44" y="409">spatial index at build time.</text>
+
+  <rect class="service" x="275" y="270" width="450" height="177" rx="6"/>
+  <text class="title" x="289" y="296">Volunteering Data API</text>
+  <text class="mono" x="289" y="315">api.volunteeringdata.io</text>
+  <text class="sub" x="289" y="333">Named Query</text>
+  <text class="body" x="289" y="358">Content-negotiable REST endpoints (easy caching), OpenAPI definition</text>
+  <text class="body" x="289" y="375">and MCP tools for AI agents.</text>
+  <text class="body" x="289" y="400">Identifiers minted using <tspan class="mono">ns.volunteeringdata.io</tspan> for ontology and</text>
+  <text class="body" x="289" y="417"><tspan class="mono">id.volunteeringdata.io</tspan> for data; both redirect to the API.</text>
+
+  <rect class="service" x="765" y="270" width="205" height="177" rx="6"/>
+  <text class="title" x="779" y="296">Standards website</text>
+  <text class="mono" x="779" y="315" style="font-size: 10.5px">standard.volunteeringdata.io</text>
+  <text class="sub" x="779" y="333">Jekyll</text>
+  <text class="body" x="779" y="358">Evidence base;</text>
+  <text class="body" x="779" y="375">Ontology documentation;</text>
+  <text class="body" x="779" y="392">Swagger, SPARQL and MCP</text>
+  <text class="body" x="779" y="409">demos on live data;</text>
+  <text class="body" x="779" y="426">Validator over example data.</text>
+
+  <path class="flow" d="M 275 350 H 239" marker-end="url(#arrow)"/>
+  <text class="label" x="255" y="342" text-anchor="middle">calls</text>
+  <path class="flow" d="M 765 350 H 729" marker-end="url(#arrow)"/>
+  <text class="label" x="745" y="342" text-anchor="middle">calls</text>
+
+  <!-- Row 3: users -->
+  <text class="row" x="30" y="505">USED BY</text>
+
+  <path class="flow" d="M 132 447 V 513" marker-end="url(#arrow)"/>
+  <path class="flow" d="M 377 447 V 513" marker-end="url(#arrow)"/>
+  <path class="flow" d="M 622 447 V 513" marker-end="url(#arrow)"/>
+  <path class="flow" d="M 867 447 V 513" marker-end="url(#arrow)"/>
+
+  <rect class="user" x="30" y="517" width="205" height="95" rx="6"/>
+  <text class="title" x="44" y="543">Analysts and services</text>
+  <text class="body" x="44" y="568">SPARQL enables advanced</text>
+  <text class="body" x="44" y="585">federated querying capability.</text>
+
+  <rect class="user" x="275" y="517" width="205" height="95" rx="6"/>
+  <text class="title" x="289" y="543">Platforms and apps</text>
+  <text class="body" x="289" y="568">REST API in JSON-LD, CSV,</text>
+  <text class="body" x="289" y="585">Turtle (see object mapper).</text>
+
+  <rect class="user" x="520" y="517" width="205" height="95" rx="6"/>
+  <text class="title" x="534" y="543">AI agents</text>
+  <text class="body" x="534" y="568">MCP tools running the</text>
+  <text class="body" x="534" y="585">same governed queries.</text>
+
+  <rect class="user" x="765" y="517" width="205" height="95" rx="6"/>
+  <text class="title" x="779" y="543">Data publishers</text>
+  <text class="body" x="779" y="568">Check their data against</text>
+  <text class="body" x="779" y="585">the standard.</text>
+
+  <!-- Legend -->
+  <rect class="source" x="30" y="638" width="20" height="14" rx="3"/>
+  <text class="body" x="58" y="649">Repositories</text>
+  <rect class="service" x="170" y="638" width="20" height="14" rx="3"/>
+  <text class="body" x="198" y="649">Containers</text>
+  <rect class="user" x="310" y="638" width="20" height="14" rx="3"/>
+  <text class="body" x="338" y="649">Users</text>
+</svg>
