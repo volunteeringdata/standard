@@ -5,7 +5,7 @@ title: Volunteering Data API
 description: How to access volunteering data through the Volunteering Data API and its MCP server.
 ---
 
-The Volunteering Data API gives access to volunteering opportunities, organisations and the data model through a RESTful API, a SPARQL endpoint and an MCP server.
+The Volunteering Data API gives access to volunteering opportunities, organisations and the volunteering data model through a RESTful API, a SPARQL endpoint and an MCP server. The infrastructure relies on a set of reusable standard components and governance is managed via automated deployment pipelines on GitHub.
 
 
 ## Architecture
